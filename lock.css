@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; align-items: center; background: #f1f2ef; color: #14171a; font: 17px/1.5 system-ui, sans-serif; }
+main { width: 100%; max-width: 520px; margin: 0 auto; padding: 32px 24px; }
+img { display: block; border-radius: 13px; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.08; letter-spacing: -.02em; margin: 24px 0 32px; text-wrap: balance; }
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+input { width: 100%; height: 56px; padding: 0 16px; font: 600 1.15rem ui-monospace, Consolas, monospace; letter-spacing: .04em; color: inherit; background: #fff; border: 1.5px solid #858d8a; border-radius: 6px; }
+input::placeholder { color: #6d7571; font-weight: 400; }
+button { width: 100%; height: 56px; margin-top: 12px; border: 0; border-radius: 6px; background: #ec7a3c; color: #14171a; font: 650 1.05rem system-ui, sans-serif; cursor: pointer; }
+button:hover { background: #f79461; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #a8430c; outline-offset: 2px; }
+#msg { min-height: 1.5em; margin: 14px 0 0; }
+#msg.bad { color: #a32014; }

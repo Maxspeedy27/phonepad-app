@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' blob:; img-src 'self' blob:; font-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f1f2ef">
+<title>PhonePad</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="lock.css">
+<script src="lock.js" defer></script>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="" width="56" height="56">
+  <h1>PhonePad is in private testing</h1>
+  <form id="form">
+    <label for="code">Access code</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" aria-describedby="msg" required>
+    <button id="open">Open</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <noscript><p>This page needs JavaScript to unlock.</p></noscript>
+</main>
+</body>
+</html>
