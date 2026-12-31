@@ -2,33 +2,206 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' blob:; img-src 'self' blob:; font-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#23566f">
-<title>PhonePad</title>
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="lock.css">
-<script src="lock.js" defer></script>
+<title>PhonePad: play PUBG on PC with your phone</title>
+<meta name="description" content="PhonePad turns an iPhone or Android phone into a touch controller with gyro aim for PUBG on PC. Free, no account, works over your own Wi-Fi or a USB cable.">
+<meta name="theme-color" content="#1b2a33">
+<link rel="icon" href="img/icon-192.png?v=5e568b50b0">
+<link rel="apple-touch-icon" href="img/icon-180.png?v=6d0106238e">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2271b9ea28">
 </head>
 <body>
-<div class="sun"></div>
-<svg viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
-  <path class="far" d="M0 190Q160 90 330 150T640 110T960 160T1270 80T1600 170V400H0z"/>
-  <path class="hill" d="M0 250Q220 170 420 230T860 200T1240 240T1600 200V400H0z"/>
-  <path class="near" d="M0 310Q300 270 620 300T1180 290T1600 310V400H0z"/>
-</svg>
+<a class="skip" href="#download">Skip to the downloads</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"><i class="side"></i><i class="top"></i></div>
+<div id="cross" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header>
+  <a class="brand" href="#hero"><img src="img/icon-192.png?v=5e568b50b0" alt="" width="34" height="34">PhonePad</a>
+  <nav aria-label="Main">
+    <a href="#play">Play the demo</a>
+    <a href="#controls">Controls</a>
+    <a href="#setup">Setup</a>
+    <a class="keep" href="#download">Download</a>
+  </nav>
+</header>
+
 <main>
-  <img src="icon.png" alt="" width="56" height="56">
-  <h1>PhonePad is in private testing</h1>
-  <form id="form">
-    <label for="code">Access code</label>
-    <input id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" aria-describedby="msg" required>
-    <button id="open">Open</button>
-    <p id="msg" role="status"></p>
-  </form>
-  <noscript><p>This page needs JavaScript to unlock.</p></noscript>
+  <section class="scene" id="hero">
+    <div class="hold">
+      <div class="copy">
+        <h1>Play PUBG on PC with your phone</h1>
+        <p class="after">PhonePad turns an iPhone or Android phone into a touch controller with gyro aim for the PC version.</p>
+        <div class="act after"><a class="button" href="#download">Download</a><a class="ghost" href="#play">Try it right here</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="aim">
+    <div class="hold">
+      <div class="copy step-1">
+        <h2>Turn the phone and your aim turns with it</h2>
+        <p>Hold Fire or ADS and small movements of your hands move the mouse on your PC.</p>
+      </div>
+      <div class="copy step-2">
+        <h2>Tap ADS for the long shot</h2>
+        <p>A quick tap raises the scope and leaves gyro aim on, so your thumbs are free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="keys">
+    <div class="hold">
+      <div class="copy">
+        <h2>Every touch becomes a key</h2>
+        <p>Each button presses one of PUBG's default keys. You can change any of them in one settings file on your PC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="layout">
+    <div class="hold">
+      <div class="copy">
+        <h2>Put Fire where your thumb is</h2>
+        <p>Drag any button to a new spot, make it bigger, fade it, or hide the ones you never press.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="connect">
+    <div class="hold">
+      <div class="copy">
+        <h2>Scan once and play</h2>
+        <p>The Windows app shows a QR code. Point your phone at it and the two are paired, with no account and no server in between.</p>
+        <p class="ms"><strong>6 ms</strong><span>from an iPhone to the PC and back, over home Wi-Fi, in our own test</span></p>
+      </div>
+      <div class="window"><img src="img/receiver.webp?v=f69165c477" width="1888" height="1282" alt="The PhonePad window on Windows: a QR code to scan, and next to it the connected phone, the pairing code and recent activity."></div>
+    </div>
+  </section>
+
+  <section class="scene" id="play" aria-label="Playable demo">
+    <div class="hold">
+      <div class="copy">
+        <h2>Your turn</h2>
+        <p>Drag on the right side of the pad to aim, then press Fire. On a keyboard, click the pad and use the arrow keys and Space.</p>
+      </div>
+      <div class="feed"><output id="score">0 of 6 down</output><span class="keys" id="pressed" aria-hidden="true"></span></div>
+      <div class="pad"><canvas id="pad" tabindex="0" role="application" aria-label="Playable pad. W A S D to move, arrow keys to aim, Space to fire, Shift to aim down sights."></canvas></div>
+      <fieldset class="colours"><legend>Pad colour</legend>
+          <button type="button" data-theme="orange" aria-label="Orange" aria-pressed="true"></button>
+          <button type="button" data-theme="red" aria-label="Red" aria-pressed="false"></button>
+          <button type="button" data-theme="green" aria-label="Green" aria-pressed="false"></button>
+          <button type="button" data-theme="blue" aria-label="Blue" aria-pressed="false"></button>
+          <button type="button" data-theme="violet" aria-label="Violet" aria-pressed="false"></button>
+        </fieldset>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <section class="wrap split" id="controls">
+      <div class="stay"><h2>The controls</h2></div>
+      <table class="map">
+      <thead><tr><th scope="col">On your phone</th><th scope="col">On your PC</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Push the left stick</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td></tr>
+        <tr><th scope="row">Drag on the right side</th><td>Mouse movement</td></tr>
+        <tr><th scope="row">Turn or tilt the phone</th><td>Mouse movement, while you hold Fire or ADS</td></tr>
+        <tr><th scope="row">Fire</th><td><kbd>Left mouse</kbd> Drag it to keep aiming</td></tr>
+        <tr><th scope="row">ADS</th><td><kbd>Right mouse</kbd> A quick tap keeps gyro aim on</td></tr>
+        <tr><th scope="row">Run</th><td><kbd>Left Shift</kbd> Stays on until you tap it again</td></tr>
+        <tr><th scope="row">Bag or Map</th><td><kbd>Tab</kbd><kbd>M</kbd> The screen becomes a trackpad</td></tr>
+        <tr><th scope="row">Car</th><td>Swaps in driving buttons: boost, brake, horn, exit</td></tr>
+      </tbody>
+    </table>
+    </section>
+
+    <section class="wrap">
+      <h2>Pick the version for your phone</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison of the three versions">
+      <table class="ways">
+        <thead><tr><td></td><th scope="col">Web pad</th><th scope="col">Android app</th><th scope="col">iPhone app</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Install</th><td>Nothing. Scan and it opens in the browser</td><td>One APK file</td><td>Sideload it with your Apple ID</td></tr>
+          <tr><th scope="row">Connection</th><td>Wi-Fi</td><td>USB cable or Wi-Fi</td><td>USB cable or Wi-Fi</td></tr>
+          <tr><th scope="row">Updates a second</th><td>About 125</td><td>250</td><td>250</td></tr>
+          <tr><th scope="row">Gyro aim</th><td>Yes, after a one-time setup</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Move the buttons</th><td>Yes</td><td>Yes, with profiles to share</td><td>Not yet</td></tr>
+          <tr><th scope="row">Tried on a real phone</th><td>Yes, on an iPhone. Gyro not yet</td><td>Not yet</td><td>Not yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </section>
+
+    <section class="wrap" id="setup">
+      <h2>Set it up in a few minutes</h2>
+      <div class="steps">
+      <div>
+        <h3>iPhone, or any phone without the app</h3>
+        <ol>
+          <li><span>Install PhonePad on your PC and open it. Let it through Windows Firewall when asked.</span></li>
+          <li><span>Put your phone on the same Wi-Fi as the PC.</span></li>
+          <li><span>Scan the Web pad QR code with your camera and open the link.</span></li>
+          <li><span>Turn the phone sideways and tap Start pad.</span></li>
+          <li><span>For full screen, tap Share, then Add to Home Screen.</span></li>
+        </ol>
+        <details>
+          <summary>Turn on gyro aim on iPhone</summary>
+          <p>iPhones only share motion with secure pages, so your phone has to trust your PC once. The pad's start page walks you through it: download the certificate, install it, turn it on in Certificate Trust Settings, then open the secure pad. The certificate only works for your own PC.</p>
+        </details>
+      </div>
+      <div>
+        <h3>Android app</h3>
+        <ol>
+          <li><span>Install PhonePad on your PC and open it. Let it through Windows Firewall when asked.</span></li>
+          <li><span>Install the APK on your phone and allow it when Android asks.</span></li>
+          <li><span>Plug the phone in and turn on USB tethering, or use the same Wi-Fi.</span></li>
+          <li><span>On the PC, choose Phone app. On the phone, tap Scan pairing QR.</span></li>
+          <li><span>Tap Start pad.</span></li>
+        </ol>
+      </div>
+    </div>
+    </section>
+
+    <section class="warning" id="battleye">
+      <div class="wrap split">
+        <h2>Use a spare account</h2>
+        <div>
+          <p class="lead">BattlEye, PUBG's anti-cheat, can see PhonePad running, and Windows marks its input as made by software. Nobody has tested it against BattlEye yet, so it could get an account banned.</p>
+          <p>Start in the training range, on an account you can afford to lose. PhonePad doesn't read or change the game, and it has no aim assist or macros: it only sends what you do on the phone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="get" id="download">
+      <div class="wrap">
+        <h2>Download the test build</h2>
+        <form id="code-form">
+          <p>The downloads are in private testing, so you need an access code.</p>
+          <div id="code-row">
+            <label for="code">Access code</label>
+            <input id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" aria-describedby="code-msg">
+            <button id="code-open">Unlock</button>
+          </div>
+          <p id="code-msg" role="status"></p>
+        </form>
+        <ul class="files">
+        <li><button type="button" data-file="PhonePad-receiver-setup-0.2.0.exe"><strong>Windows installer</strong><span>For your PC. Windows 10 or 11, 64-bit</span><span data-size>58 MB</span></button></li>
+        <li><button type="button" data-file="PhonePad-receiver-windows.zip"><strong>Windows, no install</strong><span>Unzip it and run PhonePadReceiver.exe</span><span data-size>58 MB</span></button></li>
+        <li><button type="button" data-file="PhonePad.apk"><strong>Android app</strong><span>For your phone. Android 8 or newer</span><span data-size>2.2 MB</span></button></li>
+        <li><button type="button" data-file="PhonePad-ios-unsigned.ipa"><strong>iPhone app</strong><span>Unsigned, so you sideload it with a tool like Sideloadly. iOS 16 or newer</span><span data-size>0.1 MB</span></button></li>
+      </ul>
+      <p class="note">You always need the Windows app. The web pad comes with it, so on iPhone you can skip the app and scan the QR code instead. The files aren't code-signed yet, so Windows warns you the first time. Choose More info, then Run anyway.</p>
+        <footer><p>PhonePad is an independent project. It is not made or approved by KRAFTON, PUBG or BattlEye.</p></footer>
+      </div>
+    </section>
+  </div>
 </main>
+
+<script src="pad/protocol.js?v=774a3b40b9"></script>
+<script src="pad/draw.js?v=43718b31dc"></script>
+<script src="unlock.js?v=dd49ebf975"></script>
+<script src="app.js?v=65ccaade2f"></script>
 </body>
 </html>

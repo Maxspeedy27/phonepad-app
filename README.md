@@ -1,5 +1,5 @@
 # PhonePad
 
-PhonePad is in private testing. The files here are encrypted; you need an access code to open the site.
+Play PUBG on PC with your phone: https://maxspeedy27.github.io/phonepad-app/
 
-https://maxspeedy27.github.io/phonepad-app/
+The downloads are in private testing. They are encrypted here and need an access code.
