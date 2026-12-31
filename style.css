@@ -24,7 +24,8 @@ h3 { font-size: 1.5rem; font-weight: 680; font-stretch: 108%; line-height: 1.2; 
 p { margin: 0; max-width: 60ch; }
 .line { padding-bottom: .12em; margin-bottom: -.12em; }
 
-/* The world behind the page. */
+/* The world behind the page, and the sky shown while it loads. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: linear-gradient(#1c4257, #a56a5f 48%, #d8976a 62%, #4a3a30 63%, #6d5238); }
 #gl { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: -1; opacity: 0; transition: opacity .9s; }
 .ready #gl { opacity: 1; }
 /* Shade behind the words; it stays put while scenes slide past. */
@@ -139,7 +140,6 @@ summary { cursor: pointer; padding: 14px 0; font-weight: 660; }
 footer { margin-top: clamp(64px, 9vw, 130px); font-size: .95rem; }
 
 /* No WebGL: a still sky, and no held scenes. */
-.flat { background: linear-gradient(#27465a, #b9826a 60vh, #0f161b 160vh); }
 .flat #gl, .flat #veil, .flat #cross, .flat #play, .flat a[href='#play'] { display: none; }
 .flat .scene { height: auto !important; }
 .flat .hold { position: relative; height: auto; min-height: 60vh; }
